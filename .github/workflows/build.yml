@@ -23,6 +23,10 @@ jobs:
       - name: Download get-arch script
         run: |
           ./site/install.sh
+          export PSVITADEV="${HOME}/psvitadev"
+          export PATH="${PATH}:${PSVITADEV}/bin"
+          command -v arm-vita-eabi-gcc
+
   
   build:
     runs-on: ubuntu-latest
