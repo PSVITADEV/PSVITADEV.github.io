@@ -33,6 +33,7 @@ jobs:
     needs: [test]
 
     steps:
+    - uses: actions/checkout@v7
     - name: Upload repo artifact
       id: deployment
       uses: actions/upload-pages-artifact@v5
