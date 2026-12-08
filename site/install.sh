@@ -49,6 +49,7 @@ export PATH="${PATH}:${PSVITADEV}/bin"
 
 echo "Installing sdk..."
 psv-pacman -Sy --noconfirm psv-toolchain
+psv-pacman -Sy --noconfirm psv-libraries
 
 echo ""
 echo "The PSVITADEV SDK has been installed in ~/psvitadev. Add the following lines to ~/.bashrc to start using it:"
