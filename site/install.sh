@@ -36,13 +36,18 @@ echo "Downloading package manager..."
 ARCH="$(curl -sf https://psvitadev.github.io/psv-pacman/get-arch | env bash)"
 curl -sf "https://psvitadev.github.io/psv-pacman/${ARCH}/psvitadev.tar.gz" | tar -xz -f - -C "${HOME}/" || echo "Failed to download package manager, architecture ${ARCH} might not be supported"
 
-if [ ! -d "${HOME}/psvitadev" ]; then
+export PSVITADEV="${HOME}/psvitadev"
+if [ ! -d "${PSVITADEV}" ]; then
   exit 7
 fi
 
-echo "Installing sdk..."
-export PSVITADEV="${HOME}/psvitadev"
+if [ "$(uname -s)" == "Darwin" ]; then
+   xattr -rd com.apple.quarantine "${PSVITADEV}"
+fi
+
 export PATH="${PATH}:${PSVITADEV}/bin"
+
+echo "Installing sdk..."
 psv-pacman -Sy --noconfirm psv-toolchain
 
 echo ""
