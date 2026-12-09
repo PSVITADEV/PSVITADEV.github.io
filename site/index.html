@@ -6,12 +6,51 @@
   </head>
   <body>
     <h1>PSVITADEV</h1>
-    <h3>A Playstation Vita homebrew SDK by the community for the community</h3>
+    <p>
+      PSVITADEV is an SDK for Playstation Vita homebrew development. It delivers a high quality experience for both users and maintainers.
+    </p>
+    <h2>Installation</h2>
+    <p>
+      Installation only takes a couple of step:
+      <ol>
+        <li>Install the dependencies through your distribution's package manager.</li>
+        <li>Run the installation script.</li>
+        <li>Set the environment variables.</li>
+      </ol>
+    </p>
+    <h3>Dependencies</h3>
+    <h4>Windows</h4>
+    <p>On Windows WSL, a Linux emulation layer, is required to run the PSVITADEV SDK. To install it with Ubuntu in it, run the following command in powershell:</p>
+    <pre>wsl --install</pre>
+    <p>Then open the Ubuntu terminal and install the dependencies using the following commands:</p>
+    <pre>sudo apt-get update
+sudo apt-get install build-essential cmake pkgconf libgpgme11 libarchive-tools fakeroot curl</pre>
+    <p>Instructions below are expected to be run in an Ubuntu terminal.</p>
+
+    <h4>MacOS</h4>
+    <p>Make sure <a href="https://brew.sh/">Brew</a> is installed, then install the dependencies using the following command in the terminal:</p>
+    <pre>brew install cmake pkgconf gnu-sed bash openssl libtool libmpc libarchive isl gsl gmp mpfr zlib</pre>
+
+    <h4>Ubuntu/Debian</h4>
+    <p>Install the dependencies using the following commands in the terminal:</p>
+    <pre>sudo apt-get update
+sudo apt-get install build-essential cmake pkgconf libgpgme11 libarchive-tools fakeroot curl</pre>
+
+    <h4>Fedora</h4>
+    <p>Install the dependencies using the following command in the terminal:</p>
+    <pre>sudo dnf -y install @development-tools cmake bsdtar gpgme2 fakeroot curl</pre>
+
+    <h3>Installation Script</h3>
     <p>
       Download and install the PSVITADEV SDK with the following command on the command line:
       <pre>curl -sf https://psvitadev.github.io/install.sh | env bash</pre>
-      Supported platforms are Linux, MacOS and WSL.
+      That is all that is required to install everything.
     </p>
+    <h3>Environment Variables</h3>
+    <p>Add the following lines to your ~/.bashrc file (or ~/.bash_profile on MacOS):</p>
+    <pre>export PSVITADEV="${HOME}/psvitadev"
+export PATH="${PATH}:${PSVITADEV}/bin"</pre>
+    <p>Now the tools in the PSVITADEV SDK can be used in any new terminal.</p>
     <p>Source on <a href="https://github.com/PSVITADEV/">GitHub</a></p>
   </body>
 </html>
